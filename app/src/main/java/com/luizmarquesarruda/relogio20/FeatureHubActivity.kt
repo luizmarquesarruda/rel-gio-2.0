@@ -116,7 +116,7 @@ class FeatureHubActivity : Activity() {
             "Autodescoberta BLE",
             "Inventário automático de perfis GATT, canais encontrados e notificações realmente recebidas. Hipóteses permanecem separadas de funções validadas.",
             "ABRIR DESCOBERTA",
-            FeatureStatusTone.PENDING
+            false
         ) {
             startActivity(Intent(this, FeatureDiscoveryActivity::class.java))
         }
@@ -126,7 +126,7 @@ class FeatureHubActivity : Activity() {
                 section.name,
                 section.description,
                 "ABRIR",
-                FeatureStatusTone.PENDING
+                false
             ) {
                 startActivity(Intent(this, FeatureHubActivity::class.java).putExtra(EXTRA_SECTION, section.id))
             }
@@ -137,7 +137,7 @@ class FeatureHubActivity : Activity() {
             "Conexão BLE",
             "O painel inicial mantém a busca, conexão e inspeção GATT.",
             "PAINEL PRINCIPAL",
-            FeatureStatusTone.PENDING
+            false
         ) { finish() }
     }
 
@@ -162,7 +162,7 @@ class FeatureHubActivity : Activity() {
                 feature.name,
                 feature.description,
                 feature.status,
-                FeatureStatusPresentation.tone(feature.available, feature.blocked)
+                feature.blocked
             ) {
                 when (feature.route) {
                     "notifications" -> startActivity(Intent(this, NotificationCenterActivity::class.java))
@@ -239,15 +239,13 @@ class FeatureHubActivity : Activity() {
         heading: String,
         description: String,
         status: String,
-        statusTone: FeatureStatusTone,
+        warning: Boolean,
         action: () -> Unit
     ) {
         val card = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(16), dp(14), dp(16), dp(14))
-            background = rounded(
-                if (statusTone == FeatureStatusTone.BLOCKED) 0xFFFFF4E5.toInt() else 0xFFFFFFFF.toInt()
-            )
+            background = rounded(if (warning) 0xFFFFF4E5.toInt() else 0xFFFFFFFF.toInt())
             isClickable = true
             isFocusable = true
             setOnClickListener { action() }
@@ -270,13 +268,7 @@ class FeatureHubActivity : Activity() {
         val statusView = TextView(this).apply {
             text = status
             textSize = 11f
-            setTextColor(
-                when (statusTone) {
-                    FeatureStatusTone.AVAILABLE -> 0xFF176B55.toInt()
-                    FeatureStatusTone.PENDING -> 0xFF667784.toInt()
-                    FeatureStatusTone.BLOCKED -> 0xFF8A4B08.toInt()
-                }
-            )
+            setTextColor(if (warning) 0xFF8A4B08.toInt() else 0xFF176B55.toInt())
             setTypeface(typeface, Typeface.BOLD)
         }
         card.addView(statusView)
