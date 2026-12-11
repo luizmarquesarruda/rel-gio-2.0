@@ -34,7 +34,7 @@ A implementação em andamento é um protótipo Android nativo em Kotlin. Não h
 - BLE transport → Android Bluetooth; não depende da camada de saúde.
 - Driver/protocolo → Kotlin puro e bytes; não depende de Android UI.
 - Domain → Kotlin/JDK; sem Android SDK.
-- Health Connect adapter → Domain + API Health Connect; leitura atual é somente leitura e nunca atribui um agregado multiorigem ao GT3 MAX.
+- Health Connect adapter → Domain + API Health Connect; nunca atribui um agregado multiorigem ao GT3 MAX.
 - Storage → Domain; conserva origem, timestamps, qualidade e versão do esquema.
 - Platform adapters → APIs Android com permissões mínimas.
 
@@ -54,10 +54,10 @@ O contrato implementado está em [CONTRATO-METRICAS-SAUDE.md](CONTRATO-METRICAS-
 1. Isolar utilitários puros e testes sem mudar comportamento (concluído parcialmente).
 2. Extrair scan/máquina de estados GATT de MainActivity para device/ble/core, preservando fila e callbacks antigos.
 3. Criar armazenamento local versionado de amostras e sessões, com deduplicação e migrações testadas.
-4. Extrair Health Connect para data/healthconnect.
-5. Criar persistência local versionada e repositório para o modelo Domain.
-6. Implementar parsers somente após evidência repetível por métrica.
-7. Extrair adaptadores Platform quando os recursos Android forem priorizados.
+3. Extrair Health Connect para data/healthconnect.
+4. Criar persistência local versionada e repositório para o modelo Domain.
+5. Implementar parsers somente após evidência repetível por métrica.
+6. Extrair adaptadores Platform quando os recursos Android forem priorizados.
 
 Cada extração deve ser pequena, testada e reversível. Não misturar refatoração com engenharia reversa de protocolo.
 
