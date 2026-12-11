@@ -1,3 +1,13 @@
+# Changelog
+
+## Não lançado — correção visual do estado das funções — 11/12/2026
+
+- O catálogo reserva a cor de sucesso para recursos com tela/rota explicitamente implementada.
+- Funções não implementadas ou ainda não validadas deixam de aparecer com indicação visual positiva.
+- Recursos bloqueados continuam destacados em âmbar; itens pendentes usam tom neutro.
+- Adicionados testes unitários para os três estados e para a precedência do bloqueio.
+- CI Android e validação física no Galaxy A06 / GT3 MAX: **não validadas nesta revisão**.
+
 ## Não lançado — remoção integral da dependência de aplicativo companheiro — 05/11/2026
 
 - Confirmado o fluxo exclusivo GT3 MAX → BLE/GATT → Relógio 2.0; nenhuma conexão, pareamento compartilhado, sincronização, handoff, SDK ou integração com aplicativo externo.
