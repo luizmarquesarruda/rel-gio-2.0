@@ -7,7 +7,8 @@
 - Recursos bloqueados continuam destacados em âmbar; itens pendentes usam tom neutro.
 - Corrigido o contraste de títulos e descrições no tema escuro do catálogo.
 - Adicionados testes unitários para os três estados e para a precedência do bloqueio.
-- CI Android e validação física no Galaxy A06 / GT3 MAX: **não validadas nesta revisão**.
+- O workflow Android CI agora inclui branches-base `work/**`; execução desta PR pendente de confirmação.
+- Validação física no Galaxy A06 / GT3 MAX: **não validada nesta revisão**.
 
 ## Não lançado — remoção integral da dependência de aplicativo companheiro — 05/11/2026
 
