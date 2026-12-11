@@ -6,6 +6,7 @@
 - Alinhados os alvos Java e Kotlin do módulo `:macrobenchmark` em JVM 17.
 - Alinhada a versão do Gradle do workflow para 8.13, compatível com a linha AGP 8.13.2 usada pelo projeto.
 - Incluído teste de contrato para impedir divergência futura entre os alvos Java/Kotlin do Macrobenchmark.
+- Corrigido teste estático que ainda exigia Gradle 9.5.0; o contrato agora exige Gradle 8.13 com AGP 8.13.2.
 - Preservado KtLint como gate bloqueante, sem geração automática de baseline para ocultar dívida de estilo.
 - Validação completa da nova revisão ainda depende da CI no HEAD resultante.
 

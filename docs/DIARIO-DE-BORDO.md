@@ -953,3 +953,10 @@ A versão `0.2.0-alpha.1` é uma versão de desenvolvimento proposta/registrada 
 - O workflow final usa Gradle 8.13, mantém KtLint como gate bloqueante sem baseline automática e aceita PRs com branch-base `work/**`.
 - Não foram alterados transporte BLE/GATT, callbacks, permissões, parser, decoder, armazenamento, Health Connect ou comportamento de captura.
 - A correção está registrada, mas **não validada** até a CI executar integralmente no novo HEAD. APK, teste físico Galaxy A06 + GT3 MAXX e validação de métricas permanecem **não validados**.
+
+
+## 2026-12-11 — Atualização do contrato de versão Gradle no teste estático
+- A execução intermediária #556 (run `48808793565`, SHA `2106b132c644f48a5771aa25d2183eba34286f40`) foi cancelada durante a atualização do workflow. Antes do cancelamento, o teste `test_toolchain_uses_fully_supported_modern_versions` falhou porque ainda exigia Gradle 9.5.0 e rejeitava Gradle 8.13.
+- Atualizada a expectativa do teste para exigir Gradle 8.13 e rejeitar Gradle 9.5.0, mantendo a checagem de AGP 8.13.2 e Kotlin 2.4.21.
+- A falha foi de contrato de CI/documentação da toolchain; não houve alteração de código de produto, BLE/GATT, Health Connect ou armazenamento.
+- A execução #556 usou uma revisão intermediária e foi cancelada. O HEAD final ainda necessita de CI integral; **não considerar build, testes, APK ou guardrails validados** por essa execução.
