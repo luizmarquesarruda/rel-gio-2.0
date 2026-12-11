@@ -950,5 +950,6 @@ A versão `0.2.0-alpha.1` é uma versão de desenvolvimento proposta/registrada 
 - O erro observado foi incompatibilidade de alvo: `compileBenchmarkJavaWithJavac` usava JVM 1.8 e `compileBenchmarkKotlin` JVM 17. A execução também utilizava Gradle 9.5.0, divergente da linha AGP 8.13.2/Gradle 8.13 documentada e já utilizada nas branches subsequentes.
 - Alinhados `sourceCompatibility`, `targetCompatibility` e `jvmTarget` do módulo `:macrobenchmark` em JVM 17. Workflow Android CI ajustado para Gradle 8.13, preservando o gate KtLint bloqueante, o bootstrap de dependências SHA-256 e os guardrails de privacidade.
 - Adicionado teste de contrato em `scripts/tests/test_developer_tooling.py` para verificar os três alvos JVM do Macrobenchmark.
+- O workflow final usa Gradle 8.13, mantém KtLint como gate bloqueante sem baseline automática e aceita PRs com branch-base `work/**`.
 - Não foram alterados transporte BLE/GATT, callbacks, permissões, parser, decoder, armazenamento, Health Connect ou comportamento de captura.
 - A correção está registrada, mas **não validada** até a CI executar integralmente no novo HEAD. APK, teste físico Galaxy A06 + GT3 MAXX e validação de métricas permanecem **não validados**.
