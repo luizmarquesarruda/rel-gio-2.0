@@ -48,6 +48,12 @@ class DeveloperToolingTests(unittest.TestCase):
         self.assertIn('missingDimensionStrategy("distribution", "diagnostic")', benchmark_gradle)
         self.assertIn('variantBuilder.buildType == "benchmark"', benchmark_gradle)
         self.assertIn('targetProjectPath = ":app"', benchmark_gradle)
+        self.assertIn("sourceCompatibility = JavaVersion.VERSION_17", benchmark_gradle)
+        self.assertIn("targetCompatibility = JavaVersion.VERSION_17", benchmark_gradle)
+        self.assertIn(
+            "jvmTarget.set(org.jetbrains.kotlin.gradle.dsl.JvmTarget.JVM_17)",
+            benchmark_gradle,
+        )
         self.assertIn('android:shell="true"', manifest)
         self.assertNotIn("<profileable", main_manifest)
 

@@ -1,5 +1,13 @@
 # Changelog
 
+## Não lançado — corrigir compatibilidade JVM do Macrobenchmark — 11/12/2026
+
+- A CI #555 (run 48807559490) revelou incompatibilidade entre `compileBenchmarkJavaWithJavac` (JVM 1.8) e `compileBenchmarkKotlin` (JVM 17).
+- Alinhados os alvos Java e Kotlin do módulo `:macrobenchmark` em JVM 17.
+- Alinhada a versão do Gradle do workflow para 8.13, compatível com a linha AGP 8.13.2 usada pelo projeto.
+- Incluído teste de contrato para impedir divergência futura entre os alvos Java/Kotlin do Macrobenchmark.
+- Validação completa da nova revisão ainda depende da CI no HEAD resultante.
+
 ## Não lançado — cobertura de CI para branches work — 11/12/2026
 
 - O workflow Android CI passa a validar PRs cujo branch-base use o padrão `work/**`.

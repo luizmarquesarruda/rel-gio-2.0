@@ -943,3 +943,12 @@ A versão `0.2.0-alpha.1` é uma versão de desenvolvimento proposta/registrada 
 - Atualizados os testes para exigir configurations.configureEach, a identificação exata de diagnosticDebugImplementation/diagnosticBenchmarkImplementation e a criação das dependências nos respectivos callbacks. Os guardrails de escopo permanecem: LeakCanary só na variante diagnosticDebug e ProfileInstaller só diagnosticBenchmark.
 - Commit dos testes: 043804a958652228c1f0514e7052fc8f93c8af9e. Run #544 (43149589074) foi disparado para esse SHA e estava em execução na última consulta; ainda não há conclusão de CI para este commit.
 - Não foi alterado o escopo funcional BLE/GATT, notificações, Health Connect ou telemetria. Não desativar KtLint, validação Gradle ou os guardrails para obter CI verde.
+
+
+## 2026-12-11 — Correção de compatibilidade JVM do Macrobenchmark e alinhamento do Gradle
+- A CI #555 (run `48807559490`), na branch `work/telemetry-gatt-invariants-20261105`, concluiu com falha em `:macrobenchmark:compileBenchmarkKotlin`.
+- O erro observado foi incompatibilidade de alvo: `compileBenchmarkJavaWithJavac` usava JVM 1.8 e `compileBenchmarkKotlin` JVM 17. A execução também utilizava Gradle 9.5.0, divergente da linha AGP 8.13.2/Gradle 8.13 documentada e já utilizada nas branches subsequentes.
+- Alinhados `sourceCompatibility`, `targetCompatibility` e `jvmTarget` do módulo `:macrobenchmark` em JVM 17. Workflow Android CI ajustado para Gradle 8.13, preservando o gate KtLint bloqueante, o bootstrap de dependências SHA-256 e os guardrails de privacidade.
+- Adicionado teste de contrato em `scripts/tests/test_developer_tooling.py` para verificar os três alvos JVM do Macrobenchmark.
+- Não foram alterados transporte BLE/GATT, callbacks, permissões, parser, decoder, armazenamento, Health Connect ou comportamento de captura.
+- A correção está registrada, mas **não validada** até a CI executar integralmente no novo HEAD. APK, teste físico Galaxy A06 + GT3 MAXX e validação de métricas permanecem **não validados**.
