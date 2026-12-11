@@ -5,6 +5,7 @@
 - O catálogo reserva a cor de sucesso para recursos com tela/rota explicitamente implementada.
 - Funções não implementadas ou ainda não validadas deixam de aparecer com indicação visual positiva.
 - Recursos bloqueados continuam destacados em âmbar; itens pendentes usam tom neutro.
+- Corrigido o contraste de títulos e descrições no tema escuro do catálogo.
 - Adicionados testes unitários para os três estados e para a precedência do bloqueio.
 - CI Android e validação física no Galaxy A06 / GT3 MAX: **não validadas nesta revisão**.
 
