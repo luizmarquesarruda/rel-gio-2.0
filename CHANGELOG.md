@@ -1,3 +1,11 @@
+# Changelog
+
+## Não lançado — cobertura de CI para branches work — 11/12/2026
+
+- O workflow Android CI passa a validar PRs cujo branch-base use o padrão `work/**`.
+- Corrige a lacuna que impedia a execução da CI na PR #21, que usa `work/telemetry-gatt-invariants-20261105` como base.
+- A mudança habilita o gatilho; a execução ainda depende de novo evento na PR.
+
 ## Não lançado — remoção integral da dependência de aplicativo companheiro — 05/11/2026
 
 - Confirmado o fluxo exclusivo GT3 MAX → BLE/GATT → Relógio 2.0; nenhuma conexão, pareamento compartilhado, sincronização, handoff, SDK ou integração com aplicativo externo.
