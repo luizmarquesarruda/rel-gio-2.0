@@ -1,13 +1,5 @@
 # Changelog
 
-## Não lançado — correção visual do estado das funções — 11/12/2026
-
-- O catálogo agora reserva a cor de sucesso para telas/recursos marcados explicitamente como disponíveis.
-- Funções pendentes, não implementadas ou ainda não validadas deixam de aparecer com indicação visual positiva.
-- Recursos bloqueados continuam destacados em âmbar.
-- Adicionados testes unitários para os três estados e para a precedência do bloqueio.
-- CI Android e validação física no Galaxy A06 / GT3 MAX: **não validadas nesta revisão**.
-
 ## Não lançado — watchdog e rastreabilidade da descoberta GATT — 04/11/2026
 
 - Persistido o estado de solicitação, callback concluído, falha ou timeout da descoberta de serviços GATT, evitando confundir inventário antigo com a conexão atual.
