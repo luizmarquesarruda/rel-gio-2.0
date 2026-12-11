@@ -103,13 +103,13 @@ class FeatureHubActivity : Activity() {
     private fun renderHome() {
         title.text = "Funções do relógio"
         body.removeAllViews()
-        addText(body, "GT3 MAX", 12f, 0xFF526574.toInt(), true)
-        addText(body, "Catálogo organizado por área", 24f, 0xFF14212B.toInt(), true)
+        addText(body, "GT3 MAX", 12f, 0xFF9FB4CF.toInt(), true)
+        addText(body, "Catálogo organizado por área", 24f, 0xFFF8FAFC.toInt(), true)
         addText(
             body,
             "As funções aparecem com o estado real da integração. Itens ainda não validados não executam comandos no relógio.",
             14f,
-            0xFF526574.toInt()
+            0xFF9FB4CF.toInt()
         )
         addCard(
             body,
@@ -131,7 +131,7 @@ class FeatureHubActivity : Activity() {
                 startActivity(Intent(this, FeatureHubActivity::class.java).putExtra(EXTRA_SECTION, section.id))
             }
         }
-        addText(body, "Estado da integração", 17f, 0xFF14212B.toInt(), true)
+        addText(body, "Estado da integração", 17f, 0xFFF8FAFC.toInt(), true)
         addCard(
             body,
             "Conexão BLE",
@@ -149,12 +149,12 @@ class FeatureHubActivity : Activity() {
             return
         }
         title.text = section.name
-        addText(body, section.description, 14f, 0xFF526574.toInt())
+        addText(body, section.description, 14f, 0xFF9FB4CF.toInt())
         addText(
             body,
             "Itens informativos. Um recurso listado pelo fabricante não significa que o Relógio 2.0 já o recebe, interpreta ou valida.",
             12f,
-            0xFF526574.toInt()
+            0xFF9FB4CF.toInt()
         )
         featuresFor(sectionId).forEach { feature ->
             addCard(
@@ -264,7 +264,7 @@ class FeatureHubActivity : Activity() {
         val headingView = TextView(this).apply {
             text = heading
             textSize = 17f
-            setTextColor(0xFF14212B.toInt())
+            setTextColor(0xFFF8FAFC.toInt())
             setTypeface(typeface, Typeface.BOLD)
         }
         card.addView(headingView)
