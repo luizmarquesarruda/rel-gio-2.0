@@ -25,6 +25,20 @@ class DeveloperToolingTests(unittest.TestCase):
         self.assertIn("companionBenchmarkRuntimeClasspath", guardrails)
         self.assertIn("LeakCanary must not be present", guardrails)
 
+    def test_ktlint_blocks_new_violations_with_reviewed_baseline(self):
+        gradle = (ROOT / "app/build.gradle.kts").read_text(encoding="utf-8")
+        workflow = (ROOT / ".github/workflows/android-ci.yml").read_text(encoding="utf-8")
+        baseline_path = ROOT / "app/config/ktlint/baseline.xml"
+
+        self.assertIn("ignoreFailures.set(false)", gradle)
+        self.assertIn('baseline.set(file("config/ktlint/baseline.xml"))', gradle)
+        self.assertTrue(baseline_path.is_file(), "Reviewed KtLint baseline must be versioned.")
+        baseline_root = ET.parse(baseline_path).getroot()
+        self.assertEqual("baseline", baseline_root.tag)
+        self.assertGreater(len(baseline_root.findall(".//error")), 0)
+        self.assertIn("Run KtLint as a blocking source gate", workflow)
+        self.assertNotIn("continue-on-error: true", workflow)
+
     def test_macrobenchmark_targets_only_diagnostic_flavor(self):
         settings = (ROOT / "settings.gradle.kts").read_text(encoding="utf-8")
         app_gradle = (ROOT / "app/build.gradle.kts").read_text(encoding="utf-8")

@@ -960,3 +960,13 @@ A versão `0.2.0-alpha.1` é uma versão de desenvolvimento proposta/registrada 
 - Atualizada a expectativa do teste para exigir Gradle 8.13 e rejeitar Gradle 9.5.0, mantendo a checagem de AGP 8.13.2 e Kotlin 2.4.21.
 - A falha foi de contrato de CI/documentação da toolchain; não houve alteração de código de produto, BLE/GATT, Health Connect ou armazenamento.
 - A execução #556 usou uma revisão intermediária e foi cancelada. O HEAD final ainda necessita de CI integral; **não considerar build, testes, APK ou guardrails validados** por essa execução.
+
+
+## 2026-12-11 — KtLint efetivamente bloqueante com baseline legada revisada
+- Auditoria da configuração revelou que o workflow chamava KtLint como gate, mas `app/build.gradle.kts` ainda mantinha `ignoreFailures=true`; portanto o comando não bloqueava de fato violações.
+- Incorporada à branch-base a baseline legada revisada e versionada na PR #21 (gerada/revisada nos commits `01d1408` e `85403a9`), preservando a trilha de revisão humana.
+- Alterado o plugin para `ignoreFailures=false` e `baseline.set(file("config/ktlint/baseline.xml"))`. Violações novas não cobertas pela baseline devem bloquear a CI.
+- Adicionado teste de contrato verificando a configuração, a presença/estrutura da baseline e a execução do KtLint como gate bloqueante.
+- A adequação exata da baseline para esta base ainda depende de validação no novo HEAD; qualquer ocorrência fora dela deverá ser corrigida ou revisada. Não gerar baseline automática e não afrouxar o gate.
+- Nenhuma alteração no BLE/GATT, protocolo, callbacks, permissões, Health Connect ou persistência. Sem merge e sem teste físico.
+

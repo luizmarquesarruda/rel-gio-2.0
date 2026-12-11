@@ -1,5 +1,14 @@
 # Changelog
 
+## Não lançado — KtLint bloqueante com baseline legada revisada — 11/12/2026
+
+- Reaproveitada na branch-base a baseline legada revisada e versionada anteriormente na PR #21 (commits `01d1408` e `85403a9`).
+- `app/build.gradle.kts` agora usa `ignoreFailures=false` e carrega `app/config/ktlint/baseline.xml`.
+- O gate KtLint bloqueia novas violações; a baseline serve somente para ocorrências legadas previamente registradas.
+- Adicionado teste de contrato para garantir que o gate não volte a ignorar falhas nem perca a baseline versionada.
+- A correspondência da baseline com esta base precisa ser confirmada pela CI; violações remanescentes fora dela deverão ser corrigidas ou revisadas, não ocultadas automaticamente.
+
+
 ## Não lançado — corrigir compatibilidade JVM do Macrobenchmark — 11/12/2026
 
 - A CI #555 (run 48807559490) revelou incompatibilidade entre `compileBenchmarkJavaWithJavac` (JVM 1.8) e `compileBenchmarkKotlin` (JVM 17).
